@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: install
       - name: hold session
         env:
           MC_HOST: btppmc.mcsh.gg
@@ -33,4 +32,3 @@ jobs:
           MC_USER: keepalive
           MAX_MINUTES: "330"
         run: node bot.js
-
