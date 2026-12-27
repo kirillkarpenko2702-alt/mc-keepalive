@@ -1,11 +1,4 @@
-name: keepalive
-
-# Free hosts (mcserverhost.com "free" sleep policy) power the container off after
-# ~5 min with no players online. A logged-in player keeps it running, which in turn
-# keeps whatever else lives in that container (sidecar processes) alive.
-#
-# Each run holds the session for 5h30m; jobs are scheduled every 5h with a
-# concurrency group so runs overlap instead of leaving a gap.
+naname: keepalive
 
 on:
   schedule:
@@ -25,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: install
+        run: npm install mineflayer
       - name: hold session
         env:
           MC_HOST: btppmc.mcsh.gg
