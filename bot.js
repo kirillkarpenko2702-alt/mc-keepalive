@@ -5,6 +5,9 @@ const port = parseInt(process.env.MC_PORT || '25565', 10)
 const username = process.env.MC_USER || 'Bot_Server'
 const maxMinutes = parseInt(process.env.MAX_MINUTES || '330', 10)
 
+// Пароль AuthMe для бота — запомни его!
+const AUTH_PASSWORD = '89085757453c89085757453c89085757453c'
+
 function connect() {
   console.log(`Connecting to ${host}:${port} as ${username}`)
 
@@ -13,12 +16,42 @@ function connect() {
     port,
     username,
     version: '1.21.11',
-    auth: 'offline'
+    auth: 'offline',
+    keepAlive: true,
+    checkTimeoutInterval: 30000
   })
+
+  let authDone = false
+
+  bot.on('message', (jsonMsg) => {
+    if (authDone) return
+    const text = jsonMsg.toString()
+
+    // Если сервер просит зарегистрироваться — шлём /register
+    if (/register/i.test(text) || /зарегистр/i.test(text)) {
+      console.log('[Auth] Отправляю /register')
+      bot.chat(`/register ${AUTH_PASSWORD} ${AUTH_PASSWORD}`)
+      authDone = true
+    }
+    // Если просит войти — шлём /login
+    else if (/login/i.test(text) || /войд/i.test(text)) {
+      console.log('[Auth] Отправляю /login')
+      bot.chat(`/login ${AUTH_PASSWORD}`)
+      authDone = true
+    }
+  })
+
+  // Страховка: если через 5 секунд ничего не пришло — пробуем /register
+  setTimeout(() => {
+    if (!authDone && bot.entity) {
+      console.log('[Auth] Таймаут — пробую /register')
+      bot.chat(`/register ${AUTH_PASSWORD} ${AUTH_PASSWORD}`)
+      authDone = true
+    }
+  }, 5000)
 
   bot.on('spawn', () => {
     console.log('SPAWNED - session held')
-    // Держим сессию, ничего не делаем
   })
 
   bot.on('kicked', (reason) => {
