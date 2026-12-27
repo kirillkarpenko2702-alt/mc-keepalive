@@ -1,4 +1,4 @@
-naname: keepalive
+name: keepalive
 
 on:
   schedule:
@@ -22,8 +22,8 @@ jobs:
         run: npm install mineflayer
       - name: hold session
         env:
-          MC_HOST: btppmc.mcsh.gg
+          MC_HOST: mightyarena298.mcsh.gg
           MC_PORT: "25565"
-          MC_USER: keepalive
+          MC_USER: Bot_Server
           MAX_MINUTES: "330"
         run: node bot.js
