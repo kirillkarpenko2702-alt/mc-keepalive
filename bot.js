@@ -5,7 +5,7 @@ const port = parseInt(process.env.MC_PORT || '25565', 10)
 const username = process.env.MC_USER || 'Bot_Server'
 const maxMinutes = parseInt(process.env.MAX_MINUTES || '330', 10)
 
-const AUTH_PASSWORD = '89085757453c89085757453c89085757453c'
+const AUTH_PASSWORD = '89085757453c89085757453c'
 
 function connect() {
   console.log(`Connecting to ${host}:${port} as ${username}`)
