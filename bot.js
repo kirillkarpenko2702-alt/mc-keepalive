@@ -5,7 +5,6 @@ const port = parseInt(process.env.MC_PORT || '25565', 10)
 const username = process.env.MC_USER || 'Bot_Server'
 const maxMinutes = parseInt(process.env.MAX_MINUTES || '330', 10)
 
-// Пароль AuthMe
 const AUTH_PASSWORD = '89085757453c89085757453c89085757453c'
 
 function connect() {
@@ -23,7 +22,6 @@ function connect() {
 
   let authDone = false
 
-  // Отправляем команду сразу после подключения (до spawn)
   bot.on('login', () => {
     if (authDone) return
     console.log('[Auth] Подключился → отправляю /register')
@@ -31,7 +29,6 @@ function connect() {
     authDone = true
   })
 
-  // Логируем все сообщения сервера
   bot.on('message', (jsonMsg) => {
     console.log('[MSG]', jsonMsg.toString())
   })
@@ -59,4 +56,4 @@ connect()
 setTimeout(() => {
   console.log('Max session time reached, exiting')
   process.exit(0)
-}, maxMinutes * 60 * 1000)}, maxMinutes * 60 * 1000)
+}, maxMinutes * 60 * 1000)
