@@ -5,6 +5,7 @@ const port = parseInt(process.env.MC_PORT || '25565', 10)
 const username = process.env.MC_USER || 'Bot_Server'
 const maxMinutes = parseInt(process.env.MAX_MINUTES || '330', 10)
 
+// Пароль AuthMe
 const AUTH_PASSWORD = '89085757453c89085757453c'
 
 function connect() {
@@ -22,15 +23,26 @@ function connect() {
 
   let authDone = false
 
+  // Сразу после подключения отправляем /login (аккаунт уже зарегистрирован)
   bot.on('login', () => {
     if (authDone) return
-    console.log('[Auth] Подключился → отправляю /register')
-    bot.chat(`/register ${AUTH_PASSWORD} ${AUTH_PASSWORD}`)
+    console.log('[Auth] Подключился → отправляю /login')
+    bot.chat(`/login ${AUTH_PASSWORD}`)
     authDone = true
   })
 
+  // Логируем все сообщения сервера и реагируем на подсказку /login
   bot.on('message', (jsonMsg) => {
-    console.log('[MSG]', jsonMsg.toString())
+    const text = jsonMsg.toString()
+    console.log('[MSG]', text)
+
+    if (authDone) return
+
+    if (text.includes('/login') || text.toLowerCase().includes('login')) {
+      console.log('[Auth] Вижу подсказку входа → отправляю /login')
+      bot.chat(`/login ${AUTH_PASSWORD}`)
+      authDone = true
+    }
   })
 
   bot.on('spawn', () => {
